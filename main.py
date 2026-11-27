@@ -25,6 +25,10 @@ MAX_CHARS = 200
 def main() -> None:
     if not (1 <= len(TEXT) <= MAX_CHARS) or not TEXT.strip():
         raise SystemExit("entry text fails the gate length check")
+    # A rating-site review is one line and opens with the score it
+    # gives; anything else would read as a comment, not a review.
+    if "\n" in TEXT or not TEXT.startswith("4/5 stars:"):
+        raise SystemExit("entry text is not a one-line review")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
